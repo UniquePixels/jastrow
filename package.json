@@ -19,7 +19,7 @@
 		"@fontsource/atkinson-hyperlegible-next": "^5.2.7",
 		"@fontsource/frank-ruhl-libre": "^5.2.8",
 		"@fontsource/lexend": "^5.2.11",
-		"chart.js": "4.5.1",
+		"chart.js": "4.6.3",
 		"htmlparser2": "^12.0.0",
 		"playwright": "^1.60.0"
 	},
