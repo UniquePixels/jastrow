@@ -16,9 +16,9 @@
 		"setup:pdf": "bun data/admin/pdf-builds/stage.ts && bun x playwright install chromium"
 	},
 	"dependencies": {
-		"@fontsource/atkinson-hyperlegible-next": "^5.2.7",
-		"@fontsource/frank-ruhl-libre": "^5.2.8",
-		"@fontsource/lexend": "^5.2.11",
+		"@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+		"@fontsource/frank-ruhl-libre": "^5.3.1",
+		"@fontsource/lexend": "^5.3.1",
 		"chart.js": "4.5.1",
 		"htmlparser2": "^12.0.0",
 		"playwright": "^1.60.0"
