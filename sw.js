@@ -6,7 +6,7 @@
 
 // Update this timestamp whenever you deploy changes
 // This forces the service worker to update and clear old caches
-const CACHE_VERSION = '2026-04-28T00:00:00.000Z';
+const CACHE_VERSION = '2026-12-27T00:00:00.000Z';
 
 // Assets to cache immediately on install
 const STATIC_ASSETS = [
@@ -18,6 +18,10 @@ const STATIC_ASSETS = [
 	'/assets/scripts/keyboard.js',
 	'/assets/scripts/data-loader.js',
 	'/assets/scripts/app.js',
+	'/assets/scripts/announcer.js',
+	'/assets/scripts/toast.js',
+	'/assets/scripts/layout.js',
+	'/assets/styles/accessibility.css',
 	'/assets/images/logo.svg',
 	'/assets/images/sefarialogo.svg',
 	'/assets/images/favicon/favicon.svg',

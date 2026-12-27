@@ -17,7 +17,11 @@ page.
   cache-first for assets, network-first for app files, and **bypasses the
   data files** — IndexedDB owns persistence.
 - **Components** come from [Web Awesome](https://www.webawesome.com/),
-  loaded via a CDN kit. They render **asynchronously**, which is why
+  the free npm build loaded from jsDelivr at a pinned version (no hosted
+  kit, no Pro components). The page shell and the toasts are the app's
+  own: `assets/scripts/layout.js`, `assets/scripts/toast.js` and the
+  "Page shell" / "Toasts" sections of `assets/styles/styles.css`.
+  Components render **asynchronously**, which is why
   scroll prepends use an offscreen staging pattern (see
   `assets/scripts/scroll-manager.js`).
 
@@ -40,7 +44,9 @@ load first so the app scripts can rely on them:
 | 9 | `sages.js` | `TalmudSagesExplorer` — sages view controller |
 | 10 | `rabbinic-time.js` | `RabbinicTime` — halachic-time dialog + chart |
 | 11 | `announcer.js` | `announce(message, priority)` — SR live region |
-| 12 | `app.js` | main app: routing, search, rendering, UI |
+| 12 | `toast.js` | `toast.create(message, options)` — toast notifications |
+| 13 | `layout.js` | page shell: mobile navigation drawer, sticky offsets |
+| 14 | `app.js` | main app: routing, search, rendering, UI |
 
 `app.js` dispatches a `jastrow-app-initialized` event on `window` once
 boot completes.
@@ -56,6 +62,7 @@ Because there is no module system, cross-file dependencies are explicit
 | `PAGINATION`, `SCROLL`, `DICTIONARY`, `SEARCH`, `TIMEOUTS`, `IDB` | `constants.js` | config objects |
 | `sanitizeURL`, `sanitizeSearchQuery`, `validatePageNumber` | `sanitizer.js` | functions |
 | `announce` | `announcer.js` | function |
+| `toast` | `toast.js` | object (`toast.create`) |
 | `JastrowDataLoader` | `data-loader.js` | class |
 | `InfiniteScroll` | `scroll-manager.js` | class |
 | `SagesData` | `sages-data.js` | class |
