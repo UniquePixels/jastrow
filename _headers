@@ -34,13 +34,16 @@
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
 
-# Cache bundled JavaScript assets
+# Scripts and styles: always revalidate. Their file names carry no
+# content hash, so a long-lived or immutable copy would outlive a deploy
+# and pair old code with a new index.html. They were served immutable
+# for a year until 2026-12-27; the ?v= query on the links in index.html
+# steps around copies browsers still hold from then.
 /assets/*.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
-# Cache CSS assets
 /assets/*.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Cache images
 /assets/images/*

@@ -6,7 +6,7 @@
 
 // Update this timestamp whenever you deploy changes
 // This forces the service worker to update and clear old caches
-const CACHE_VERSION = '2026-12-27T00:00:00.000Z';
+const CACHE_VERSION = '2026-12-27T18:00:00.000Z';
 
 // Assets to cache immediately on install
 const STATIC_ASSETS = [
@@ -53,7 +53,10 @@ self.addEventListener('install', (event) => {
 			.open(CACHE_VERSION)
 			.then((cache) => {
 				console.log('[Service Worker] Caching static assets');
-				return cache.addAll(STATIC_ASSETS);
+				// 'reload' skips the HTTP cache, which may hold stale copies
+				return cache.addAll(
+					STATIC_ASSETS.map((url) => new Request(url, { cache: 'reload' })),
+				);
 			})
 			.then(() => {
 				console.log('[Service Worker] Static assets cached successfully');
@@ -140,7 +143,8 @@ self.addEventListener('fetch', (event) => {
 				})
 				.catch(() => {
 					// Network failed, fall back to cache
-					return caches.match(request);
+					// ignoreSearch: links carry ?v=, precached entries do not
+					return caches.match(request, { ignoreSearch: true });
 				}),
 		);
 		return;
