@@ -12,8 +12,82 @@
 	font-size: 125%;
 }
 
-wa-page {
+/* ===== Page shell =====
+   Banner and header stick to the top; below them a sidebar and the main
+   column. Under 920px the sidebar is hidden and layout.js moves its three
+   navigation blocks into the <wa-drawer>. Keep 920px in step with layout.js. */
+html,
+body {
+	min-height: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+.app-shell {
 	--menu-width: 18rem;
+	display: grid;
+	grid-template-rows: minmax(0, auto) minmax(0, 1fr);
+	grid-template-columns: 100%;
+	min-height: 100dvh;
+	background-color: var(--wa-color-surface-default);
+}
+
+.app-top {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+
+.app-header {
+	padding: var(--wa-space-m);
+	background-color: var(--wa-color-surface-default);
+}
+
+.app-body {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	grid-template-columns: minmax(0, var(--menu-width)) minmax(0, 1fr);
+	align-items: flex-start;
+	min-height: 100%;
+}
+
+.app-menu {
+	position: sticky;
+	top: var(--app-top-height, 0px);
+	z-index: 4;
+	display: grid;
+	grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+	grid-template-columns: minmax(0, 1fr);
+	height: calc(100dvh - var(--app-top-height, 0px));
+	overflow: auto;
+}
+
+.app-nav-header,
+.app-nav,
+.app-nav-footer {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wa-space-m);
+	padding: var(--wa-space-m);
+	background-color: var(--wa-color-surface-default);
+}
+
+.app-main {
+	min-width: 0;
+}
+
+.navigation-drawer::part(dialog) {
+	background-color: var(--wa-color-surface-default);
+}
+
+@media (max-width: 919.98px) {
+	.app-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.app-menu {
+		display: none;
+	}
 }
 
 /* Banner with dismiss button */
@@ -35,32 +109,31 @@ wa-page {
 	color: white;
 }
 
-wa-page[view="desktop"] {
-	[slot*="navigation"] {
+@media (min-width: 920px) {
+	.app-nav-header,
+	.app-nav,
+	.app-nav-footer {
 		border-inline-end: var(--wa-border-width-s) var(--wa-border-style)
 			var(--wa-color-surface-border);
 	}
 
-	/* Make the navigation slot scrollable when sidebar content overflows */
-	[slot="navigation"] {
+	/* Make the navigation block scrollable when sidebar content overflows */
+	.app-nav {
 		max-height: calc(100vh - 200px);
 		overflow-y: auto;
 	}
 }
 
-wa-page[view="mobile"] {
-	--menu-width: auto;
-	--aside-width: auto;
-}
-
-[slot="banner"] {
+.app-banner {
 	--wa-color-text-link: var(--wa-color-neutral-on-loud);
+	justify-content: center;
+	padding: var(--wa-space-xs) var(--wa-space-m);
 	color: var(--wa-color-neutral-on-loud);
 	text-align: center;
 	background-color: var(--wa-color-neutral-fill-loud);
 }
 
-[slot="header"].page-header {
+.page-header {
 	display: block;
 	border-block-end: var(--wa-border-width-s) var(--wa-border-style)
 		var(--wa-color-surface-border);
@@ -70,8 +143,10 @@ wa-page[view="mobile"] {
 	}
 }
 
-wa-page[view="mobile"] [slot="header"].page-header img {
-	max-height: 36px;
+@media (max-width: 919.98px) {
+	.page-header img {
+		max-height: 36px;
+	}
 }
 
 .brand-group {
@@ -98,15 +173,17 @@ wa-tab::part(base) {
 	font-family: var(--wa-font-family-heading);
 }
 
-[slot*="navigation"] .wa-heading-m {
+.app-nav .wa-heading-m {
 	font-family: var(--wa-font-family-heading);
 }
 
-[slot*="navigation"] a {
+.app-nav-header a,
+.app-nav a,
+.app-nav-footer a {
 	--wa-color-text-link: var(--wa-color-text-normal);
 }
 
-[slot="navigation-footer"] {
+.app-nav-footer {
 	position: relative;
 	z-index: 10;
 	width: 100%;
@@ -126,7 +203,7 @@ wa-tab::part(base) {
 main {
 	position: relative;
 	max-inline-size: 60rem;
-	padding-top: 0.5rem;
+	padding: 0.5rem var(--wa-space-3xl) var(--wa-space-3xl);
 	margin-inline: auto;
 
 	wa-button {
@@ -310,9 +387,11 @@ main .wa-stack {
 	box-shadow: var(--wa-shadow-l);
 }
 
-wa-page[view="mobile"] .keyboard-overlay {
-	left: 0;
-	max-width: none;
+@media (max-width: 919.98px) {
+	.keyboard-overlay {
+		left: 0;
+		max-width: none;
+	}
 }
 
 /* Custom tooltips for virtualized entry elements.
@@ -445,8 +524,10 @@ wa-input.search.rtl-input::part(input)::placeholder {
 	display: none;
 }
 
-wa-page[view="mobile"] .mobile-menu-toggle {
-	display: inline-flex;
+@media (max-width: 919.98px) {
+	.mobile-menu-toggle {
+		display: inline-flex;
+	}
 }
 
 /* Responsive header search */
@@ -704,4 +785,93 @@ wa-page[view="mobile"] .mobile-menu-toggle {
 	font-size: 0.95rem;
 	font-weight: 600;
 	color: var(--wa-color-text-subtle);
+}
+
+/* ===== Toasts (assets/scripts/toast.js) ===== */
+.toast-stack {
+	position: fixed;
+	inset: var(--wa-space-m) var(--wa-space-m) auto auto;
+	z-index: 10000;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wa-space-s);
+	width: min(24rem, calc(100vw - 2 * var(--wa-space-m)));
+	padding: 0;
+	margin: 0;
+	overflow: visible;
+	color: inherit;
+	background: none;
+	border: none;
+}
+
+.toast-stack[popover]:not(:popover-open) {
+	display: none;
+}
+
+.toast-item {
+	--toast-accent: var(--wa-color-neutral-fill-loud);
+	display: flex;
+	gap: var(--wa-space-s);
+	align-items: flex-start;
+	padding: var(--wa-space-s) var(--wa-space-m);
+	font-size: var(--wa-font-size-s);
+	color: var(--wa-color-text-normal);
+	background: var(--wa-color-surface-raised);
+	border: var(--wa-border-width-s) var(--wa-border-style)
+		var(--wa-color-surface-border);
+	border-inline-start: 4px solid var(--toast-accent);
+	border-radius: var(--wa-border-radius-m);
+	box-shadow: var(--wa-shadow-l);
+	animation: toast-in 0.2s ease-out;
+}
+
+.toast-success {
+	--toast-accent: var(--wa-color-success-fill-loud);
+}
+
+.toast-warning {
+	--toast-accent: var(--wa-color-warning-fill-loud);
+}
+
+.toast-danger {
+	--toast-accent: var(--wa-color-danger-fill-loud);
+}
+
+.toast-icon {
+	flex-shrink: 0;
+	margin-top: 0.2em;
+	color: var(--toast-accent);
+}
+
+.toast-content {
+	flex: 1;
+	min-width: 0;
+}
+
+.toast-close {
+	flex-shrink: 0;
+	padding: 0.15em 0.35em;
+	font-size: inherit;
+	color: var(--wa-color-text-quiet);
+	cursor: pointer;
+	background: none;
+	border: none;
+	border-radius: var(--wa-border-radius-s);
+}
+
+.toast-close:hover {
+	color: var(--wa-color-text-normal);
+}
+
+@keyframes toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(-0.5rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toast-item {
+		animation: none;
+	}
 }

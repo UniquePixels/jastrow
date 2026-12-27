@@ -247,15 +247,11 @@ class SagesSidebar {
 				await navigator.share(shareData);
 			} else {
 				await navigator.clipboard.writeText(url);
-				const toast = document.querySelector('wa-toast');
-				if (toast) {
-					await customElements.whenDefined('wa-toast');
-					toast.create('Link copied to clipboard', {
-						variant: 'success',
-						icon: 'check',
-						duration: 2000,
-					});
-				}
+				window.toast.create('Link copied to clipboard', {
+					variant: 'success',
+					icon: 'check',
+					duration: 2000,
+				});
 			}
 		} catch (err) {
 			if (err.name !== 'AbortError') {

@@ -12,11 +12,13 @@
 #   update the value below, or the script will be blocked.
 # - style-src must keep 'unsafe-inline'. index.html uses 37 inline style=
 #   attributes, and Web Awesome / Font Awesome inject styles at runtime.
+#   Web Awesome's stylesheets and component modules come from
+#   cdn.jsdelivr.net.
 #   Hashes do not cover inline style attributes (that needs 'unsafe-hashes'
 #   plus a hash for every distinct attribute value), so 'unsafe-inline'
 #   stays here by necessity.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-qVcwwO40F0Igm+ai1JFLmnm4zy1O5VsNrkA+tonYz2g=' 'sha256-1xL8AtzGmIX5hzI71OasgLVWNxxJBo2jH5TGmSv1Vk0=' https://cdn.jsdelivr.net https://kit.webawesome.com https://ka-p.webawesome.com https://kit.fontawesome.com https://ka-p.fontawesome.com https://static.cloudflareinsights.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://ka-p.webawesome.com https://fonts.googleapis.com https://unpkg.com; img-src 'self' data: https://ia600802.us.archive.org https://*.us.archive.org; font-src 'self' data: https://fonts.gstatic.com https://ka-p.webawesome.com https://ka-p.fontawesome.com; connect-src 'self' data: https://ka-p.fontawesome.com https://ka-p.webawesome.com; frame-src https://iiif.archive.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-qVcwwO40F0Igm+ai1JFLmnm4zy1O5VsNrkA+tonYz2g=' 'sha256-c395x/OUOl/rNY/VUOT1QCj5jtTAj8Ft7qp2mWzueR0=' https://cdn.jsdelivr.net https://kit.fontawesome.com https://ka-p.fontawesome.com https://static.cloudflareinsights.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com https://unpkg.com; img-src 'self' data: https://ia600802.us.archive.org https://*.us.archive.org; font-src 'self' data: https://fonts.gstatic.com https://ka-p.fontawesome.com; connect-src 'self' data: https://ka-p.fontawesome.com; frame-src https://iiif.archive.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

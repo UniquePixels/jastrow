@@ -15,7 +15,8 @@ the relevant component docs at `~/.claude/skills/webawesome/references/component
 ## Tech Stack
 
 - **Runtime:** Browser (vanilla JS, no build step)
-- **Components:** Web Awesome (loaded via CDN kit)
+- **Components:** Web Awesome free build (jsDelivr, pinned with SRI);
+  no Pro components — the page shell and toasts are the app's own
 - **Icons:** Font Awesome Pro (CDN kit)
 - **Fonts:** Lexend (headings), Atkinson Hyperlegible Next (body)
 - **Data:** JSONL dictionary files loaded into IndexedDB

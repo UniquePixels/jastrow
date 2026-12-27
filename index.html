@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr"
+  class="wa-cloak wa-theme-default wa-palette-shoelace wa-brand-blue wa-neutral-gray wa-success-green wa-warning-yellow wa-danger-red"
+  data-fa-kit-code="da01b334a9">
 
 <head>
   <!-- Character Encoding -->
@@ -66,10 +68,21 @@
   <!-- Robots Meta Tag -->
   <meta name="robots" content="index, follow">
 
-  <!-- Web Awesome (Design System & Components) -->
-  <!-- No SRI: kit loader content changes per build; integrity hash would break on updates -->
-  <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -->
-  <script src="https://kit.webawesome.com/7fa8c613fa47402e.js" crossorigin="anonymous"></script>
+  <!-- Web Awesome (Design System & Components) — the free npm build, pinned.
+       The theme, palette and colour classes on <html> are what the old
+       hosted kit applied; data-fa-kit-code lets <wa-icon> use the Font
+       Awesome Pro kit below. The loader fetches each component's module
+       on first use, so only the loader itself carries an SRI hash. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.8.0/dist-cdn/styles/native.css"
+    integrity="sha384-KUqoOWcsv5rmlRfdkjzsAIYL+Q7rXu68NRn6PmKPrHQ5R6q9ecO5Ws4sk8tizVEi" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.8.0/dist-cdn/styles/utilities.css"
+    integrity="sha384-Oo5pyR/mjEQe9TIxK9xlS2UXe2V5WawkJoVF7AQxBdThQYmjZF2krqqVQFvVuyhd" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.8.0/dist-cdn/styles/themes/default.css"
+    integrity="sha384-twy8NsWxJjyu9cLjLe4XWolvF7zHexOmAvSzUAFOtfIInRxoebJtvBGoKBLPvPNS" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.8.0/dist-cdn/styles/color/palettes/shoelace.css"
+    integrity="sha384-/erNJVk8zy0yMdsPECHQn9zFzG+BIGCBt7DP8CBqu2eA8WKcF6eytiuVxLOfSep5" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.8.0/dist-cdn/webawesome.loader.js"
+    integrity="sha384-GrliJGqI6XDQ2+chqk9Egbaa1Vd1EAnCb+rfe7+n2ijkUJX2cjJhDhn6MddiGhKr" crossorigin="anonymous"></script>
 
   <!-- Font Awesome Pro (Icons) -->
   <!-- No SRI: kit loader content changes per build; integrity hash would break on updates -->
@@ -118,8 +131,9 @@
 
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  <wa-page mobile-breakpoint="920">
-    <div slot="banner" class="wa-body-s banner-content">
+  <div class="app-shell">
+    <div class="app-top">
+    <div class="app-banner wa-body-s banner-content">
       <div class="wa-stack wa-gap-0" style="flex:1">
         <span>Built with <wa-icon name="heart" family="jelly" variant="regular" label="heart"
             style="color:#ff2680"></wa-icon> and
@@ -136,7 +150,7 @@
       <wa-icon name="xmark" class="banner-dismiss" role="button" tabindex="0" aria-label="Dismiss banner"></wa-icon>
 
     </div>
-    <header slot="header" class="page-header">
+    <header class="app-header page-header">
       <div class="wa-cluster" style="flex-wrap: nowrap; align-items: center; width: 100%;">
         <wa-button data-toggle-nav appearance="plain" class="mobile-menu-toggle" aria-label="Menu">
           <wa-icon name="bars" label="Menu"></wa-icon>
@@ -171,7 +185,10 @@
       </div>
       <wa-tooltip for="keyboard-toggle">Toggle Hebrew keyboard</wa-tooltip>
     </header>
-    <nav slot="navigation-header">
+    </div>
+    <div class="app-body">
+    <div class="app-menu">
+    <nav class="app-nav-header" aria-label="Jump to page">
       <wa-card class="card-basic" style="--spacing: .5em">
         <strong style="font-family: var(--wa-font-family-heading);">Jump to page</strong>
         <div class="wa-flank:end wa-gap-xs" style="flex-wrap: nowrap">
@@ -185,7 +202,7 @@
       </wa-card>
 
     </nav>
-    <nav slot="navigation">
+    <nav class="app-nav" aria-label="Guides and resources">
 
       <div class="wa-flank wa-gap-s">
         <wa-icon name="circle-info" family="jelly" variant="regular" class="wa-heading-l"
@@ -257,12 +274,14 @@
       </div>
 
     </nav>
-    <nav slot="navigation-footer">
+    <nav class="app-nav-footer" aria-label="Data sources">
       <div class="wa-stack wa-gap-s">
         Made possible thanks to data provided by: <a href="https://sefaria.org"><img src="assets/images/sefarialogo.svg"
             alt="Sefaria" loading="lazy"></a>
       </div>
     </nav>
+    </div>
+    <div class="app-main">
 
     <div id="keyboard-overlay" class="keyboard-overlay" hidden>
       <div class="simple-keyboard"></div>
@@ -396,19 +415,22 @@
       </div>
     </wa-dialog>
 
-  </wa-page>
-  <wa-toast></wa-toast>
+    </div>
+    </div>
+  </div>
+  <!-- Below 920px layout.js moves the three navigation blocks in here -->
+  <wa-drawer class="navigation-drawer" placement="start" light-dismiss></wa-drawer>
 
   <script>'use strict';
     // Close navigation drawer when clicking hash links
     document.addEventListener('DOMContentLoaded', () => {
-      const sectionAnchors = document.querySelectorAll("[slot*='navigation'] a[href^='#']");
+      const sectionAnchors = document.querySelectorAll(".app-menu a[href^='#']");
       for (const sectionAnchor of sectionAnchors) { sectionAnchor.setAttribute('data-drawer', 'close'); }
 
       // Banner dismiss handler (moved from inline to JS)
       const bannerDismiss = document.querySelector('.banner-dismiss');
       if (bannerDismiss) {
-        bannerDismiss.addEventListener('click', () => bannerDismiss.closest('[slot=banner]').remove());
+        bannerDismiss.addEventListener('click', () => bannerDismiss.closest('.app-banner').remove());
         bannerDismiss.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -610,6 +632,8 @@
   <script defer src="assets/scripts/sages.js"></script>
   <script defer src="assets/scripts/rabbinic-time.js"></script>
   <script defer src="assets/scripts/announcer.js"></script>
+  <script defer src="assets/scripts/toast.js"></script>
+  <script defer src="assets/scripts/layout.js"></script>
   <script defer src="assets/scripts/app.js"></script>
 
 </body>

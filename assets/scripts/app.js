@@ -611,7 +611,7 @@ class JastrowApp {
 			this.keyboardOverlay.hidden = !this.keyboardOverlay.hidden;
 			// Position below the header dynamically
 			if (!this.keyboardOverlay.hidden) {
-				const header = document.querySelector('[slot="header"]');
+				const header = document.querySelector('.page-header');
 				if (header) {
 					const rect = header.getBoundingClientRect();
 					this.keyboardOverlay.style.top = `${rect.bottom}px`;
@@ -646,7 +646,7 @@ class JastrowApp {
 		this._dropdownEl.setAttribute('role', 'listbox');
 		this._dropdownEl.id = 'search-autocomplete-list';
 		this._dropdownHighlight = -1;
-		// Append dropdown to document.body so it escapes wa-page's
+		// Append dropdown to document.body so it escapes the page shell's
 		// stacking context and renders above the sages overlay.
 		document.body.appendChild(this._dropdownEl);
 	}
@@ -1658,15 +1658,11 @@ class JastrowApp {
 				await navigator.share(shareData);
 			} else {
 				await navigator.clipboard.writeText(url);
-				const toastContainer = document.querySelector('wa-toast');
-				if (toastContainer) {
-					await customElements.whenDefined('wa-toast');
-					toastContainer.create('Link copied to clipboard', {
-						variant: 'success',
-						icon: 'check',
-						duration: 2000,
-					});
-				}
+				window.toast.create('Link copied to clipboard', {
+					variant: 'success',
+					icon: 'check',
+					duration: 2000,
+				});
 			}
 		} catch (err) {
 			if (err.name !== 'AbortError') {
@@ -2342,34 +2338,17 @@ class JastrowApp {
 		}
 	}
 
-	async showOfflineToast(message, variant, icon) {
-		const isOfflineMsg = variant === 'warning';
-		window.announce(message, isOfflineMsg ? 'assertive' : 'polite');
-
-		const toastContainer = document.querySelector('wa-toast');
-		if (!toastContainer) {
-			return;
-		}
-
-		await customElements.whenDefined('wa-toast');
-		toastContainer.create(message, {
+	showOfflineToast(message, variant, icon) {
+		window.toast.create(message, {
 			variant,
 			icon,
 			duration: 5000,
 		});
 	}
 
-	async showError(message) {
+	showError(message) {
 		console.error(message);
-		window.announce(message, 'assertive');
-
-		const toastContainer = document.querySelector('wa-toast');
-		if (!toastContainer) {
-			return;
-		}
-
-		await customElements.whenDefined('wa-toast');
-		toastContainer.create(message, {
+		window.toast.create(message, {
 			variant: 'danger',
 			icon: 'triangle-exclamation',
 			duration: 5000,
@@ -2393,14 +2372,10 @@ class JastrowApp {
 		} catch (err) {
 			console.error('Failed to load Sages view:', err);
 			this._hideSagesView();
-			const toast = document.querySelector('wa-toast');
-			if (toast) {
-				await customElements.whenDefined('wa-toast');
-				toast.create(
-					'Failed to load Talmudic Sages data. Check your connection.',
-					{ variant: 'danger', icon: 'triangle-exclamation', duration: 5000 },
-				);
-			}
+			window.toast.create(
+				'Failed to load Talmudic Sages data. Check your connection.',
+				{ variant: 'danger', icon: 'triangle-exclamation', duration: 5000 },
+			);
 			this.loadInitialPage();
 			return;
 		}
@@ -2475,14 +2450,8 @@ if (
 /**
  * Show a notification when a new version is available
  */
-async function showUpdateNotification(newWorker) {
-	const toastContainer = document.querySelector('wa-toast');
-	if (!toastContainer) {
-		return;
-	}
-
-	await customElements.whenDefined('wa-toast');
-	const toastItem = await toastContainer.create(
+function showUpdateNotification(newWorker) {
+	const toastContent = window.toast.create(
 		'A new version of the dictionary is available.',
 		{
 			variant: 'neutral',
@@ -2495,12 +2464,12 @@ async function showUpdateNotification(newWorker) {
 	updateButton.setAttribute('variant', 'brand');
 	updateButton.setAttribute('size', 's');
 	updateButton.textContent = 'Update Now';
-	updateButton.style.cssText = 'margin-top: 0.5rem;';
+	updateButton.style.cssText = 'display: block; margin-top: 0.5rem;';
 	updateButton.addEventListener('click', () => {
 		window._userInitiatedUpdate = true;
 		newWorker.postMessage({ type: 'SKIP_WAITING' });
 	});
-	toastItem.appendChild(updateButton);
+	toastContent.appendChild(updateButton);
 }
 
 // Initialize app when DOM is ready
